@@ -1,0 +1,317 @@
+{
+  "name": "zovo-haproxy-viewer",
+  "displayName": "HAProxy Config Inspector",
+  "description": "Inspect haproxy.cfg, *.haproxy.cfg and *.haproxy files in VS Code: frontend/backend topology, ACL routing, TLS binds, server checks and static security findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/haproxy-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/haproxy-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/haproxy-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "haproxy",
+    "load-balancer",
+    "reverse-proxy",
+    "acl",
+    "tls",
+    "devops",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-haproxy.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-haproxy.viewer",
+        "displayName": "HAProxy Config Inspector",
+        "selector": [
+          {
+            "filenamePattern": "haproxy.cfg"
+          },
+          {
+            "filenamePattern": "*.haproxy.cfg"
+          },
+          {
+            "filenamePattern": "*.haproxy"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoHaproxy.openWith",
+        "title": "Open in HAProxy Config Inspector",
+        "category": "HAProxy Config Inspector",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "zovoHaproxy.openSample",
+        "title": "Open the Sample HAProxy Config",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.openWalkthrough",
+        "title": "Get Started",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.supportDeveloper",
+        "title": "Support the developer",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.auditSecurity",
+        "title": "Audit HAProxy TLS, timeouts and ACLs (Pro, 1 free try)",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.diffConfigs",
+        "title": "Compare two HAProxy config files (Pro, 1 free try)",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.exportTopology",
+        "title": "Export Mermaid topology and inventory (Pro, 1 free try)",
+        "category": "HAProxy Config Inspector"
+      },
+      {
+        "command": "zovoHaproxy.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit HAProxy TLS, timeouts and ACLs"
+      },
+      {
+        "command": "zovoHaproxy.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two HAProxy config files"
+      },
+      {
+        "command": "zovoHaproxy.zovoPro.exportTopology",
+        "title": "Zovo Pro: Export Mermaid topology and inventory"
+      },
+      {
+        "command": "zovoHaproxy.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit HAProxy TLS, timeouts and ACLs"
+      },
+      {
+        "command": "zovoHaproxy.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two HAProxy config files"
+      },
+      {
+        "command": "zovoHaproxy.zovoTitle.exportTopology",
+        "title": "Zovo Pro: Export Mermaid topology and inventory"
+      },
+      {
+        "command": "zovoHaproxy.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHaproxy.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoHaproxy.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-haproxy.viewer' && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoHaproxy.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-haproxy.viewer' && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoHaproxy.zovoTitle.exportTopology",
+          "when": "activeCustomEditorId == 'zovo-haproxy.viewer' && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoHaproxy.openWith",
+          "when": "resourceFilename =~ /^(haproxy\\.cfg|.*\\.haproxy\\.cfg|.*\\.haproxy)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /^(haproxy\\.cfg|.*\\.haproxy\\.cfg|.*\\.haproxy)$/i && !explorerResourceIsFolder && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(haproxy\\.cfg|.*\\.haproxy\\.cfg|.*\\.haproxy)$/i && !explorerResourceIsFolder && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.exportTopology",
+          "when": "resourceFilename =~ /^(haproxy\\.cfg|.*\\.haproxy\\.cfg|.*\\.haproxy)$/i && !explorerResourceIsFolder && config.zovoHaproxy.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoHaproxy.auditSecurity",
+          "when": "config.zovoHaproxy.showProTools"
+        },
+        {
+          "command": "zovoHaproxy.diffConfigs",
+          "when": "config.zovoHaproxy.showProTools"
+        },
+        {
+          "command": "zovoHaproxy.exportTopology",
+          "when": "config.zovoHaproxy.showProTools"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoHaproxy.zovoPro.exportTopology",
+          "when": "false"
+        },
+        {
+          "command": "zovoHaproxy.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoHaproxy.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoHaproxy.zovoTitle.exportTopology",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HAProxy Config Inspector",
+      "properties": {
+        "zovoHaproxy.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in HAProxy Config Inspector."
+        },
+        "zovoHaproxy.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "HAProxy sections and directives shown on one page."
+        },
+        "zovoHaproxy.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (HAProxy security audit, config diff and topology export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoHaproxy.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 HAProxy config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoHaproxy.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.hapview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoHaproxy.start",
+        "title": "Get started with HAProxy Config Inspector",
+        "description": "Inspect haproxy.cfg, *.haproxy.cfg and *.haproxy files in VS Code: frontend/backend topology, ACL routing, TLS binds, server checks and static security findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an HAProxy config file",
+            "description": "Click any haproxy.cfg, *.haproxy.cfg or *.haproxy file in the Explorer, or run Open in HAProxy Config Inspector.\n[Open the sample HAProxy config](command:zovoHaproxy.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An haproxy.cfg file open in the inspector showing frontend and backend topology, ACL routing, TLS binds, server health checks and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoHaproxy.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
